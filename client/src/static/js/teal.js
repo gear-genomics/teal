@@ -22,7 +22,6 @@ exampleButton.addEventListener('click', showExample)
 const inputFile = document.getElementById('inputFile')
 const resultInfo = document.getElementById('result-info')
 const resultError = document.getElementById('result-error')
-var sectionResults = document.getElementById('results')
 
 function showExample() {
   run("example")

@@ -204,7 +204,7 @@ export default class TraceViewElement extends HTMLElement {
 
     #navBwBit() {
         var oldStep = this.winXend - this.winXst;
-        var step = Math.floor(oldStep / 3);
+        var step = Math.max(1, Math.floor(oldStep / 3));
         this.winXst -= step;
         this.winXend -= step;
         if (this.winXst < 0) {
@@ -238,7 +238,7 @@ export default class TraceViewElement extends HTMLElement {
     #navZoomXin() {
         var oldStep = this.winXend - this.winXst;
         var center = this.winXst + oldStep / 2;
-        var step = Math.floor(oldStep * 3 / 4);
+        var step = Math.max(1, Math.floor(oldStep * 3 / 4));
         this.winXst = Math.floor(center - step / 2);
         this.winXend = Math.floor(center + step / 2);
         this.#SVGRepaint();
@@ -247,7 +247,7 @@ export default class TraceViewElement extends HTMLElement {
     #navZoomXout() {
         var oldStep = this.winXend - this.winXst;
         var center = this.winXst + oldStep / 2;
-        var step = Math.floor(oldStep * 4 / 3);
+        var step = Math.max(Math.ceil(oldStep) + 1, Math.floor(oldStep * 4 / 3));
         this.winXst = Math.floor(center - step / 2);
         this.winXend = Math.floor(center + step / 2);
         if (this.winXst < 0) {
@@ -258,7 +258,7 @@ export default class TraceViewElement extends HTMLElement {
     }
 
     #navFwBit() {
-        var step = Math.floor((this.winXend - this.winXst) / 3);
+        var step = Math.max(1, Math.floor((this.winXend - this.winXst) / 3));
         this.winXst += step;
         this.winXend += step;
         this.#SVGRepaint();
@@ -762,7 +762,7 @@ export default class TraceViewElement extends HTMLElement {
         });
     }
 
-    // Select-to-center-and-zoom on chromatogram sequence (span-based)
+    // Zoom the trace to exactly the bases selected in the chromatogram sequence
     #attachSeqSelectionHandler(tr) {
         var self = this;
         var view = this.#el('traceView-traceSeqView');
@@ -770,8 +770,6 @@ export default class TraceViewElement extends HTMLElement {
 
         if (this._seqSelectionHandler) {
             view.removeEventListener('mouseup', this._seqSelectionHandler);
-            view.removeEventListener('keyup', this._seqSelectionHandler);
-            view.removeEventListener('select', this._seqSelectionHandler);
         }
 
         // Which bases the selection covers, decided by the range's own point
@@ -843,8 +841,6 @@ export default class TraceViewElement extends HTMLElement {
         };
 
         view.addEventListener('mouseup', this._seqSelectionHandler);
-        view.addEventListener('keyup', this._seqSelectionHandler);
-        view.addEventListener('select', this._seqSelectionHandler);
     }
 
     // Render and highlight current view

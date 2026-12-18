@@ -13,5 +13,8 @@
   "devDependencies": {
     "parcel": "^2.15.4",
     "rimraf": "^6.1.4"
+  },
+  "overrides": {
+    "@lezer/lr": "1.4.13"
   }
 }
