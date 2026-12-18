@@ -53,10 +53,12 @@ function run(stat) {
     })
     .catch(err => {
       let errorMessage = err
-      if (err.response) {
+      if (err.response && err.response.data && Array.isArray(err.response.data.errors)) {
         errorMessage = err.response.data.errors
           .map(error => error.title)
           .join('; ')
+      } else if (err.response) {
+        errorMessage = 'Server error ' + err.response.status + (err.response.statusText ? ' (' + err.response.statusText + ')' : '')
       }
       hideElement(resultInfo)
       showElement(resultError)
